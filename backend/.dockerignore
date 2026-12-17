@@ -1,0 +1,35 @@
+# Dependencies (installed inside container)
+node_modules
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files — NEVER bake secrets into image
+.env
+.env.*
+!.env.example
+
+# VCS
+.git
+.gitignore
+
+# Docker files themselves
+Dockerfile
+.dockerignore
+
+# Documentation
+README.md
+LICENSE
+
+# Editor / OS
+.vscode
+.idea
+*.swp
+.DS_Store
+Thumbs.db
+
+# Tests
+coverage
+.nyc_output
+tests
+__tests__
