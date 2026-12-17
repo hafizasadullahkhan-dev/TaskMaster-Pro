@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import api from '../api/axios';
+import PasswordInput from '../components/PasswordInput';
 
 const ResetPassword = () => {
   const { token } = useParams();
@@ -38,7 +39,6 @@ const ResetPassword = () => {
     }
   };
 
-  // Agar URL mein token hi nahi hai
   if (!token) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
@@ -137,13 +137,11 @@ const ResetPassword = () => {
                   <label className="block text-sm font-semibold text-slate-700 mb-1.5">
                     New Password
                   </label>
-                  <input
-                    type="password"
-                    required
+                  {/* 👇 Password Input with Show/Hide */}
+                  <PasswordInput
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none"
-                    placeholder="••••••••"
+                    autoComplete="new-password"
                   />
                 </div>
 
@@ -151,13 +149,11 @@ const ResetPassword = () => {
                   <label className="block text-sm font-semibold text-slate-700 mb-1.5">
                     Confirm New Password
                   </label>
-                  <input
-                    type="password"
-                    required
+                  {/* 👇 Password Input with Show/Hide */}
+                  <PasswordInput
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none"
-                    placeholder="••••••••"
+                    autoComplete="new-password"
                   />
                 </div>
 

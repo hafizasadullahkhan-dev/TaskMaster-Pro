@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import PasswordInput from '../components/PasswordInput';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -13,11 +14,9 @@ const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Reset page se aaye hue success message ko dikhayein
   useEffect(() => {
     if (location.state?.message) {
       setSuccessMessage(location.state.message);
-      // State clear karein taake refresh par dobara na aaye
       window.history.replaceState({}, document.title);
     }
   }, [location.state]);
@@ -110,13 +109,11 @@ const Login = () => {
                   Forgot password?
                 </Link>
               </div>
-              <input
-                type="password"
-                required
+              {/* 👇 Password Input with Show/Hide toggle */}
+              <PasswordInput
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none"
-                placeholder="••••••••"
+                autoComplete="current-password"
               />
             </div>
 
