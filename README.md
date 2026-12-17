@@ -13,7 +13,7 @@
 [![JWT](https://img.shields.io/badge/Auth-JWT-black?style=flat-square&logo=jsonwebtokens&logoColor=white)](https://jwt.io/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-**Live Demo:** [taskmaster-pro-brown.vercel.app](https://taskmaster-pro-brown.vercel.app/)  
+**Live Demo:** [taskmaster-pro-brown.vercel.app](https://taskmaster-pro-brown.vercel.app)  
 **API Health:** [taskmaster-pro.hostless.app/api/health](https://taskmaster-pro.hostless.app/api/health)
 
 </div>
@@ -32,6 +32,54 @@
 | **📱 Mobile-First UI** | Fully responsive, touch-friendly controls, hamburger menu, form-first mobile layout |
 | **🛡️ Security** | Helmet, CORS whitelist, rate limiting, custom XSS sanitizer, HPP, payload limits, express-validator |
 | **⚡ Real-Time UX** | Optimistic updates, smart grouping (Overdue/Today/Tomorrow/Upcoming), Web Audio API sounds |
+
+---
+
+## 📸 Screenshots
+
+### 🔐 Authentication
+
+| Login | Signup |
+|-------|--------|
+| ![Login](screenshots/login.png) | ![Signup](screenshots/signup.png) |
+| *Split-screen login with show/hide password toggle* | *Create account with inline validation* |
+
+### 📊 Dashboard
+
+| Desktop View | Mobile View |
+|--------------|-------------|
+| ![Dashboard Desktop](screenshots/dashboard-desktop.png) | ![Dashboard Mobile](screenshots/dashboard-mobile.png) |
+| *Task form + smart grouped task list* | *Form-first mobile layout with touch-friendly controls* |
+
+### ✏️ Task Management
+
+| Create Task | Edit Task |
+|-------------|-----------|
+| ![Create Task](screenshots/create-task.png) | ![Edit Task](screenshots/edit-task.png) |
+| *Recurrence, reminder, sound selector, date-time picker* | *In-place editing with indigo highlight* |
+
+### 🔔 Smart Notifications
+
+| Alert Modal (Due) | Alert with Snooze |
+|-------------------|-------------------|
+| ![Alert Modal](screenshots/alert-modal.png) | ![Alert Snooze](screenshots/alert-snooze.png) |
+| *Continuous gentle ringtone + dismiss button* | *Dismiss or snooze 5 minutes* |
+
+### 📅 Calendar & History
+
+| Month Calendar | Day History |
+|----------------|-------------|
+| ![Calendar](screenshots/calendar.png) | ![Day History](screenshots/calendar-history.png) |
+| *Month view with task dots* | *Selected date task history* |
+
+### 🔐 Password Reset Flow
+
+| Forgot Password | Reset Password |
+|-----------------|----------------|
+| ![Forgot Password](screenshots/forgot-password.png) | ![Reset Password](screenshots/reset-password.png) |
+| *Email reset request* | *New password with confirm + show/hide toggle* |
+
+> **💡 Note:** Screenshots are located in `screenshots/` folder at the project root. To add your own, save images with the matching filenames or update the paths above.
 
 ---
 
@@ -127,6 +175,7 @@ TaskMaster Pro/
 │   ├── vercel.json
 │   └── vite.config.js
 │
+├── screenshots/             # README screenshots
 ├── .gitignore
 ├── LICENSE
 ├── README.md
