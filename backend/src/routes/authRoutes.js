@@ -1,6 +1,6 @@
 import express from 'express';
 import rateLimit from 'express-rate-limit';
-import { check } from 'express-validator';
+import { body } from 'express-validator';
 import {
   registerUser,
   loginUser,
@@ -12,32 +12,32 @@ const router = express.Router();
 
 // Validation Rules
 const registerValidation = [
-  check('name', 'Name is required').not().isEmpty(),
-  check('email', 'Please include a valid email').isEmail(),
-  check('password', 'Please enter a password with 6 or more characters').isLength({
-    min: 6,
-  }),
+  body('name').not().isEmpty().withMessage('Name is required'),
+  body('email').isEmail().withMessage('Please include a valid email'),
+  body('password')
+    .isLength({ min: 6 })
+    .withMessage('Please enter a password with 6 or more characters'),
 ];
 
 const loginValidation = [
-  check('email', 'Please include a valid email').isEmail(),
-  check('password', 'Password is required').exists(),
+  body('email').isEmail().withMessage('Please include a valid email'),
+  body('password').exists().withMessage('Password is required'),
 ];
 
 const forgotPasswordValidation = [
-  check('email', 'Please include a valid email').isEmail(),
+  body('email').isEmail().withMessage('Please include a valid email'),
 ];
 
 const resetPasswordValidation = [
-  check('token', 'Reset token is required').not().isEmpty(),
-  check('password', 'Password must be at least 6 characters').isLength({
-    min: 6,
-  }),
+  body('token').not().isEmpty().withMessage('Reset token is required'),
+  body('password')
+    .isLength({ min: 6 })
+    .withMessage('Password must be at least 6 characters'),
 ];
 
-// 🔒 Rate Limiters (Security)
+// 🔒 Rate Limiters
 const forgotPasswordLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
+  windowMs: 15 * 60 * 1000,
   max: 5,
   standardHeaders: true,
   legacyHeaders: false,

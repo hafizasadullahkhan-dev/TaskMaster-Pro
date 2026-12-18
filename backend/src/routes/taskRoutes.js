@@ -1,16 +1,25 @@
 import express from 'express';
-import { check } from 'express-validator';
+import { body } from 'express-validator';
 import { createTask, getTasks, updateTask, deleteTask } from '../controllers/taskController.js';
 import { protect } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
 const taskValidation = [
-  check('title', 'Task title is required').not().isEmpty(),
-  check('status', 'Invalid status').optional().isIn(['pending', 'in-progress', 'completed']),
-  check('priority', 'Invalid priority').optional().isIn(['low', 'medium', 'high']),
-  // 👇 Date Validation (ISO 8601 format)
-  check('dueDate', 'Invalid date format').optional({ nullable: true }).isISO8601().toDate(),
+  body('title').not().isEmpty().withMessage('Task title is required'),
+  body('status')
+    .optional({ checkFalsy: true })
+    .isIn(['pending', 'in-progress', 'completed'])
+    .withMessage('Invalid status'),
+  body('priority')
+    .optional({ checkFalsy: true })
+    .isIn(['low', 'medium', 'high'])
+    .withMessage('Invalid priority'),
+  body('dueDate')
+    .optional({ checkFalsy: true })
+    .isISO8601()
+    .withMessage('Invalid date format')
+    .toDate(),
 ];
 
 router.use(protect);
