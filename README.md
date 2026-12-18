@@ -36,6 +36,7 @@
 ---
 
 ## 📸 Screenshots
+<img width="1281" height="781" alt="Screenshot 2026-12-18 081127" src="https://github.com/user-attachments/assets/f607db15-3469-42ff-a640-be24e40ec20d" />
 
 ### 🔐 Authentication
 
@@ -338,7 +339,7 @@ Pull requests are welcome. For major changes, open an issue first to discuss.
 Full-Stack Developer · MERN Specialist · Security-First
 
 - GitHub: [@hafizasadullahkhan-dev](https://github.com/hafizasadullahkhan-dev)
-- LinkedIn: [hafizasadullahkhan](https://linkedin.com/in/hafizasadullahkhan)
+- LinkedIn: [hafizasadullahkhan](https://www.linkedin.com/in/hafiz-asadullah-khan-dev-302052455/)
 - Portfolio: [hafizasadullahkhan.dev](https://hafizasadullahkhan.dev)
 
 ---
